@@ -5,7 +5,8 @@ const products = [
     description: "LIFESTYLE ",
     category: "Urban Backpack",
     text: "made for wherever you go",
-    price: "$35",
+    price: "35",
+    
   },
   {
     id: "card2",
@@ -13,7 +14,7 @@ const products = [
     description: "ACCESSORIES ",
     category: "Classic Wristwatch",
     text: "Timeless looks for every day",
-    price: "$120",
+    price: "120",
   },
   {
     id: "card3",
@@ -21,7 +22,7 @@ const products = [
     description: "FOOTWEAR ",
     category: "Every Sneakers",
     text: "Fresh sleps,edorless style",
-    price: "$80",
+    price: "80",
   },
   {
     id: "card4",
@@ -29,10 +30,10 @@ const products = [
     description: "AUDIO ",
     category: "Wireless Headphones",
     text: "Rich sound, all-day comfort ",
-    price: "$50",
+    price: "50",
   },
 ];
-
+const footer = document.getElementById("footer");
 let shopCart = [];
 const container = document.getElementById("container");
 products.forEach(function (product) {
@@ -58,7 +59,7 @@ products.forEach(function (product) {
   pricebButton.classList.add("price-button");
   card.appendChild(pricebButton);
   let price = document.createElement("span");
-  price.textContent = product.price;
+  price.textContent =` $${product.price}`;
   price.classList.add("text-card-price");
   pricebButton.appendChild(price);
   let button = document.createElement("button");
@@ -67,12 +68,78 @@ products.forEach(function (product) {
   pricebButton.appendChild(button);
   container.appendChild(card);
 
+  
   button.addEventListener("click", function () {
+    product.quantity =1;
     shopCart.push(product);
-    pText.textContent = `shoppingCart (${shopCart.length})`;
     updateCart();
-  });
-});
+        pText.textContent = `shoppingCart (${shopCart.length})`;
+       buttonMainShopping.style.display ="none";
+       footer.style.display = "none";
+       result.style.height ="auto";
+      
+       const existingProduct = shopCart.find
+       (item => item.id === product.id);
+
+       if (existingProduct) {
+        existingProduct.quantity++ ;
+        button.innerHTML= "";
+        button.innerHTML = 
+        ` 
+        <div class="btn-plus-subtract">
+        <button class="button-minus" >-</button>
+        <span class="changeNumber">1</span>
+        <botton class="button-plus">+</botton> 
+        </div>
+            `
+          const plusBtn = button.querySelector(".button-plus");
+          const changeNumber = button.querySelector(".changeNumber");
+          const minusBtn =button.querySelector(".button-minus");
+           console.log(changeNumber);
+           
+          plusBtn.addEventListener("click",(event)=>{
+             event.stopPropagation();
+             let quantity = Number(changeNumber.textContent);
+             quantity++;
+             const cartProtuct = shopCart.find(item => item.id === product.id);
+             if (cartProtuct) {
+              cartProtuct.quantity = quantity;
+              
+             }
+            changeNumber.textContent = quantity ;          
+            updateCart();
+          })
+        minusBtn.addEventListener("click",function(event){
+           event.stopPropagation();
+           
+           let quantity = Number(changeNumber.textContent);
+
+           if (quantity>1) {
+            quantity --;
+               const cartProtuct = shopCart.find(item => item.id === product.id);
+               if (cartProtuct) {
+                cartProtuct.quantity = quantity
+               }
+            changeNumber.textContent = quantity ;
+           }
+           else{
+            shopCart = shopCart.filter(item=>item.id !== product.id);
+            updateCart();
+            button.innerHTML = "";
+            button.textContent = "+Add to card";
+           }
+        })
+
+        
+        }
+       else{
+        shopCart.push({
+          ...product,
+          quantity:1
+        })
+       }
+         updateCart();
+ })});
 
 const result = document.getElementById("result");
 let shoppingCart = document.createElement("div");
@@ -123,18 +190,65 @@ footMainShooping.appendChild(textFootMain);
 
 let textFootMainPrice = document.createElement("p");
 textFootMainPrice.classList.add("text-foot-price");
-textFootMainPrice.textContent = "$0";
+textFootMainPrice.textContent = `$${0}`;
 footMainShooping.appendChild(textFootMainPrice);
 
+const cartContainer = document.querySelector(".main-shopping");
+const subTotalPrice = document.querySelector(".text-foot-price");
+
+
 function updateCart() {
-  textMainShopping.textContent = "";
+  
+   const myCartCount = document.getElementById("header-left-number")
+   myCartCount.textContent =shopCart.length;
+   textMainShopping.textContent = "";
+      mainShoppingCart.style.border="none";
+      cartContainer.innerHTML = "";
+      let totalPrice = 0;
   shopCart.forEach((product) => {
-    textMainShopping.textContent += ` ,  ${product.description}  :   ${product.price}  `;
+    const  price= document.createElement("p")
+    const div = document.createElement("div")
+    const title = document.createElement("h3")
+    div.classList.add("div-updateCart")
+    price.textContent = ` $${product.price}`;
+    title.textContent = product .description;
+    div.append(title,price);
+    cartContainer.append(div);
+
+
+    totalPrice += Number(product.price * product.quantity )
+   
   });
+   subTotalPrice.textContent = `$${totalPrice}`
+console.log(subTotalPrice.textContent)
+console.log(subTotalPrice.parentElement);
+;
+
 }
 
-shpoppingButton.addEventListener("click", () => {
-  shopCart = [];
-  pText.textContent = `Shopping Cart (${shopCart.length})`;
-  updateCart();
-});
+shpoppingButton.addEventListener("click",function(){
+     shopCart =[];
+     cartContainer.innerHTML = "";
+     
+     subTotalPrice.textContent =`$${0}`
+     pText.textContent = `shoppingCart (${0})`;
+     footer.style.display = "block";
+     
+     mainShoppingCart .innerHTML =`
+     <button class ="button-main-shop">\u{1F6D2}</button>
+     <p class="text-main-shopping">!your cart is empty.Add something you love</p>
+     `
+     mainShoppingCart.style.border="1px solid rgb(233, 229, 229)";
+
+
+     document.querySelectorAll(".text-card-price-button").forEach(function(button){
+      button.textContent = "+Add to card"
+     })
+   })
+
+  
+
+
+
+
+

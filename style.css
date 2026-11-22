@@ -106,6 +106,25 @@
   color: whitesmoke;
   border: none;
 }
+.btn-plus-subtract{
+  display: flex;
+  flex-direction: row;
+  gap: 1px;
+  justify-content: space-between;
+
+}
+.button-minus{
+  width: 30px;
+  height: 20px;
+  border: 1px solid  rgb(124, 165, 124) ;
+  border-radius: 10px;
+}
+.button-plus{
+    width: 30px;
+  height: 20px;
+  border: 1px solid  rgb(124, 165, 124) ;
+  border-radius: 10px;
+}
 #result {
   width: 880px;
   height: 300px;
@@ -137,7 +156,7 @@
   direction: ltr;
 }
 .span-text {
-  color: rgb(53, 137, 53);
+  color: rgb(53,137, 53);
 }
 .p-text {
   font-size: 20px;
@@ -150,7 +169,15 @@
   align-items: center;
   border: 1px solid rgb(233, 229, 229);
   border-radius: 10px;
-  margin: 0px 30px;
+  margin: 0px 30px; 
+}
+.div-updateCart{
+  width: 100%;
+  height: auto;
+padding: 2px 5px;
+display: flex;
+flex-direction: row;
+justify-content: space-between;
 }
 .button-main-shop {
   font-size: 40px;
@@ -160,7 +187,9 @@
 }
 .text-main-shopping {
   color: rgb(53, 137, 53);
+  display: block;
 }
+
 .foot-main-shop {
   display: flex;
   flex-direction: row-reverse;
