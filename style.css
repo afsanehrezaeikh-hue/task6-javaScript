@@ -1,8 +1,11 @@
+body {
+}
 #header {
   display: flex;
   flex-direction: row;
   justify-content: space-around;
   box-shadow: 0px 4px 10px rgb(228, 220, 220);
+  margin: 0px 300px;
 }
 #header-left {
   display: flex;
@@ -33,7 +36,7 @@
 #header-card {
   display: flex;
   flex-direction: row;
-  justify-content: space-between;
+  justify-content: space-around;
   margin: 0px 300px;
 }
 #header-card-left {
@@ -48,15 +51,6 @@
   padding-bottom: 0px;
 }
 
-#container {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-around;
-  direction: rtl;
-  border-radius: 10px;
-  background-color: white;
-  margin: 0px 300px;
-}
 .card {
   display: flex;
   flex-direction: column;
@@ -66,6 +60,15 @@
   border: 1px solid rgb(210, 207, 207);
   direction: ltr;
   margin: 5px 5px;
+}
+#container {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  direction: rtl;
+  border-radius: 10px;
+  background-color: white;
+  margin: 0px 300px;
 }
 .img-card {
   width: 200px;
@@ -97,6 +100,7 @@
   display: flex;
   direction: ltr;
   text-align: center;
+  color: rgb(53, 137, 53);
 }
 .text-card-price-button {
   width: 90px;
@@ -106,23 +110,22 @@
   color: whitesmoke;
   border: none;
 }
-.btn-plus-subtract{
+.btn-plus-subtract {
   display: flex;
   flex-direction: row;
   gap: 1px;
   justify-content: space-between;
-
 }
-.button-minus{
+.button-minus {
   width: 30px;
   height: 20px;
-  border: 1px solid  rgb(124, 165, 124) ;
+  border: 1px solid rgb(124, 165, 124);
   border-radius: 10px;
 }
-.button-plus{
-    width: 30px;
+.button-plus {
+  width: 30px;
   height: 20px;
-  border: 1px solid  rgb(124, 165, 124) ;
+  border: 1px solid rgb(124, 165, 124);
   border-radius: 10px;
 }
 #result {
@@ -130,7 +133,7 @@
   height: 300px;
   background-color: white;
   border: 1px solid rgb(242, 239, 239);
-  margin: 30px auto;
+  margin: 0px 300px;
   direction: rtl;
   border-radius: 10px;
 }
@@ -145,6 +148,7 @@
   height: 40px;
   border-radius: 5px;
   border: none;
+  color: rgb(53, 137, 53);
 }
 .shopping-text {
   display: flex;
@@ -156,11 +160,12 @@
   direction: ltr;
 }
 .span-text {
-  color: rgb(53,137, 53);
+  color: rgb(53, 137, 53);
 }
 .p-text {
   font-size: 20px;
   font-weight: bold;
+  color: rgb(53, 137, 53);
 }
 .main-shopping {
   display: flex;
@@ -169,15 +174,42 @@
   align-items: center;
   border: 1px solid rgb(233, 229, 229);
   border-radius: 10px;
-  margin: 0px 30px; 
+  margin: 0px 30px;
 }
-.div-updateCart{
+.main-shop-none {
+  border: none;
+}
+.div-updateCart {
   width: 100%;
   height: auto;
-padding: 2px 5px;
-display: flex;
-flex-direction: row;
-justify-content: space-between;
+  padding: 2px 5px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  align-items: center;
+}
+.btn-plus-subtract {
+  width: 50px;
+  height: 20px;
+  background-color: rgb(53, 137, 53);
+  color: white;
+  border-radius: 10px;
+}
+.button-plus {
+  color: rgb(124, 165, 124);
+}
+.button-minus {
+  color: rgb(124, 165, 124);
+}
+.div-updateCart h3 {
+  color: rgb(53, 137, 53);
+}
+.div-updateCart p {
+  font-weight: bold;
+  color: rgb(53, 137, 53);
+}
+.div-updateCart span {
+  color: rgb(124, 165, 124);
 }
 .button-main-shop {
   font-size: 40px;
@@ -202,14 +234,206 @@ justify-content: space-between;
 .text-foot-price {
   font-size: 25px;
   font-weight: bold;
+  color: rgb(53, 137, 53);
 }
 footer {
   box-shadow: 0px 4px 10px rgb(228, 220, 220);
   margin-top: 10px;
   height: 70px;
+  margin: 0px 300px;
 }
 footer p {
   margin: 0px;
   margin: 0px 300px;
   padding: 20px 0;
+}
+.buttonMainShopping {
+  display: none;
+}
+.hide {
+  display: none;
+}
+.resultheight {
+  height: auto;
+}
+.block {
+  display: block;
+}
+
+/*add media query */
+
+@media (min-width: 577px) and (max-width: 992px) {
+  #container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+  }
+  #header {
+    width: 60%;
+    margin: 0px auto;
+  }
+  .img-card {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+  }
+
+  #result {
+    width: 54%;
+    margin: 0 auto;
+  }
+  #header-card {
+    margin: auto;
+  }
+  #header-card {
+    justify-content: center;
+  }
+  #header-card-right {
+    display: none;
+  }
+  .price-button {
+    display: flex;
+    flex-direction: row;
+    gap: 50px;
+  }
+  #footer {
+    width: 60%;
+    margin: 0 auto;
+    text-align: center;
+  }
+  #footer p {
+    margin: 0px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 576px) {
+  #container {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 5px;
+    width: auto;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+  }
+  #header-card {
+    margin: auto;
+  }
+  footer p {
+    margin: 0px;
+    text-align: center;
+  }
+  .card {
+    width: 170px;
+    margin: 0px;
+    margin: 0 auto;
+  }
+  .img-card {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    gap: 15px;
+  }
+  .text-main-shopping {
+    display: none;
+  }
+  .button-main-shop {
+    display: none;
+  }
+  .span-text {
+    display: none;
+  }
+  #header-card-right p {
+    display: none;
+  }
+  #header {
+    width: 50%;
+    margin: 0px auto;
+  }
+  #footer {
+    margin: auto;
+  }
+  .foot-main-shop {
+    display: flex;
+    flex-direction: column;
+  }
+  .shopping-Cart {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+  }
+  #result {
+    width: 40%;
+    margin: 0 auto;
+    height: auto;
+  }
+  #footer {
+    width: 40%;
+    margin: 0px auto;
+  }
+  .div-updateCart {
+    width: auto;
+    height: auto;
+    padding: 0px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  .p-text {
+    font-size: 15px;
+    margin-left: 40px;
+  }
+  .price-button {
+    justify-content: space-around;
+    gap: 15px;
+  }
+
+  #header-card {
+    margin-top: 15px;
+    display: flex;
+    flex-direction: column;
+  }
+  #header-card-left p {
+    display: none;
+  }
+  #header-card-left {
+    margin: 5px auto;
+  }
+  #header-card-left h2 {
+    margin: 0px;
+    font-size: 20px;
+    text-align: center;
+  }
+  .btn-plus-subtract {
+    width: 50px;
+    height: 20px;
+    margin-left: 15px;
+  }
+  .text-card-span {
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+  }
+  .text-titel {
+    text-align: center;
+  }
 }
