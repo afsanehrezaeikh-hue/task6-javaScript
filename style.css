@@ -1,11 +1,9 @@
-body {
-}
 #header {
   display: flex;
   flex-direction: row;
   justify-content: space-around;
   box-shadow: 0px 4px 10px rgb(228, 220, 220);
-  margin: 0px 300px;
+  margin: 0px auto;
 }
 #header-left {
   display: flex;
@@ -55,11 +53,10 @@ body {
   display: flex;
   flex-direction: column;
   gap: 5px;
-  width: 200px;
   border-radius: 10px;
   border: 1px solid rgb(210, 207, 207);
   direction: ltr;
-  margin: 5px 5px;
+  margin: 0 auto;
 }
 #container {
   display: flex;
@@ -71,7 +68,7 @@ body {
   margin: 0px 300px;
 }
 .img-card {
-  width: 200px;
+  width: 300px;
   height: 200px;
   background-color: rgb(195, 185, 166);
   border-radius: 10px;
@@ -79,16 +76,16 @@ body {
 }
 .text-card {
   color: rgb(53, 137, 53);
-  margin-left: 5px;
+  margin-left: 20px;
 }
 .text-card-span {
   font-size: 20px;
   color: rgb(38, 72, 38);
-  margin-left: 5px;
+  margin-left: 20px;
   font-weight: bold;
 }
 .text-titel {
-  margin-left: 5px;
+  margin-left: 20px;
 }
 .price-button {
   display: flex;
@@ -101,6 +98,7 @@ body {
   direction: ltr;
   text-align: center;
   color: rgb(53, 137, 53);
+  margin-left: 10px;
 }
 .text-card-price-button {
   width: 90px;
@@ -129,13 +127,14 @@ body {
   border-radius: 10px;
 }
 #result {
-  width: 880px;
+  width: auto;
   height: 300px;
   background-color: white;
   border: 1px solid rgb(242, 239, 239);
   margin: 0px 300px;
   direction: rtl;
   border-radius: 10px;
+  margin: 5px auto;
 }
 .shopping-Cart {
   display: flex;
@@ -240,7 +239,7 @@ footer {
   box-shadow: 0px 4px 10px rgb(228, 220, 220);
   margin-top: 10px;
   height: 70px;
-  margin: 0px 300px;
+  margin: 0px auto;
 }
 footer p {
   margin: 0px;
@@ -273,15 +272,29 @@ footer p {
   .card {
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 2px;
     justify-content: center;
     align-items: center;
-    width: 100%;
+    width: auto;
+  }
+  .text-titel {
+    margin-left: 10px;
+  }
+  .text-card {
+    color: rgb(53, 137, 53);
+    margin-left: 10px;
+  }
+  .text-card-span {
+    font-size: 20px;
+    color: rgb(38, 72, 38);
+    margin-left: 10px;
+    font-weight: bold;
   }
   #header {
     width: 60%;
     margin: 0px auto;
   }
+
   .img-card {
     width: 100%;
     height: 200px;
@@ -289,7 +302,7 @@ footer p {
   }
 
   #result {
-    width: 54%;
+    width: 60%;
     margin: 0 auto;
   }
   #header-card {
@@ -306,6 +319,7 @@ footer p {
     flex-direction: row;
     gap: 50px;
   }
+
   #footer {
     width: 60%;
     margin: 0 auto;
@@ -319,121 +333,26 @@ footer p {
 
 @media (max-width: 576px) {
   #container {
-    display: grid;
-    grid-template-columns: repeat(1, 1fr);
-    gap: 5px;
-    width: auto;
-  }
-  .card {
     display: flex;
-    flex-direction: column;
-    gap: 5px;
-    justify-content: center;
-    align-items: center;
+    gap: 10px;
     width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    margin: 0px auto;
   }
   #header-card {
-    margin: auto;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    margin: 0px auto;
   }
-  footer p {
-    margin: 0px;
-    text-align: center;
-  }
-  .card {
-    width: 170px;
-    margin: 0px;
+  #footer {
     margin: 0 auto;
   }
-  .img-card {
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
-    gap: 15px;
-  }
-  .text-main-shopping {
-    display: none;
-  }
-  .button-main-shop {
-    display: none;
-  }
-  .span-text {
-    display: none;
-  }
-  #header-card-right p {
-    display: none;
+  #footer p {
+    text-align: center;
   }
   #header {
-    width: 50%;
-    margin: 0px auto;
-  }
-  #footer {
-    margin: auto;
-  }
-  .foot-main-shop {
-    display: flex;
-    flex-direction: column;
-  }
-  .shopping-Cart {
-    display: flex;
-    flex-direction: column;
-    text-align: center;
-  }
-  #result {
-    width: 40%;
     margin: 0 auto;
-    height: auto;
-  }
-  #footer {
-    width: 40%;
-    margin: 0px auto;
-  }
-  .div-updateCart {
-    width: auto;
-    height: auto;
-    padding: 0px;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    justify-content: center;
-    align-items: center;
-    margin-bottom: 20px;
-  }
-  .p-text {
-    font-size: 15px;
-    margin-left: 40px;
-  }
-  .price-button {
-    justify-content: space-around;
-    gap: 15px;
-  }
-
-  #header-card {
-    margin-top: 15px;
-    display: flex;
-    flex-direction: column;
-  }
-  #header-card-left p {
-    display: none;
-  }
-  #header-card-left {
-    margin: 5px auto;
-  }
-  #header-card-left h2 {
-    margin: 0px;
-    font-size: 20px;
-    text-align: center;
-  }
-  .btn-plus-subtract {
-    width: 50px;
-    height: 20px;
-    margin-left: 15px;
-  }
-  .text-card-span {
-    font-size: 20px;
-    font-weight: bold;
-    text-align: center;
-  }
-  .text-titel {
-    text-align: center;
   }
 }
