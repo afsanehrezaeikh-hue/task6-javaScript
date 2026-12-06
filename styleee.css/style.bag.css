@@ -212,14 +212,14 @@ main{
   display: flex;
   justify-content: center;
   flex-direction: row;
-  gap: 5px;
-   margin: 20px 210px; 
+width: 100%;
+gap: 32px;
 }
 #main-bag-img {
   display: flex;
   flex-direction: column;
   direction: ltr;
-  width: 70%;
+  width: 50%;
   
 }
 #main-bag-img-nav nav {

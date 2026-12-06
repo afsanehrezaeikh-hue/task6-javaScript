@@ -52,13 +52,6 @@ main{
     margin: 0 auto;
     width: min(1200px,calc(100% - 40px));
 }
-#main-shose {
-  display: flex;
-  flex-direction: row-reverse;
-  width: 50%;
-
-  justify-content: flex-end;
-}
 #main-shose-titel {
   display: flex;
   flex-direction: column;
@@ -226,11 +219,14 @@ main{
 }
 #main-shose {
   display: flex;
-  justify-content: center;
   flex-direction: row;
-  gap: 5px;
-  margin: 20px 210px;
+  gap: 32px;
+  width: 70%;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin: 20px auto;
 }
+
 #main-shose-img {
   display: flex;
   flex-direction: column;
@@ -319,11 +315,12 @@ main{
   margin-top: 48px;
   display: flex;
   flex-direction: row;
-  margin: 20px 210px;
+  margin: 20px 200px;
 }
 
 #tabs-header {
   margin-bottom: 28px;
+  width: auto;
 }
 .btn-tab.active::after {
   content: "";

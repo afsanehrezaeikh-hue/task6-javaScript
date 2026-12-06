@@ -48,13 +48,6 @@
   color: rgb(53, 137, 53);
   padding-bottom: 0px;
 }
-#main-headPhone {
-  display: flex;
-  flex-direction: row-reverse;
-  width: 50%;
-
-  justify-content: flex-end;
-}
 #main-head-titel {
   display: flex;
   flex-direction: column;
@@ -222,16 +215,19 @@
 }
 #main-head {
   display: flex;
-  justify-content: center;
   flex-direction: row;
-  gap: 5px;
-  margin: 20px 210px;
+  gap: 32px;
+  width: min(1200px,calc(100%-40px));
+  justify-content: center;
+  align-items: flex-start;
+  margin: 20px 20px;
 }
+
 #main-head-img {
   display: flex;
   flex-direction: column;
   direction: ltr;
-  width: 50%;
+  width: 40%;
 }
 #main-head-img-nav nav {
   direction: ltr;

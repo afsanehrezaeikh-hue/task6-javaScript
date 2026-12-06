@@ -61,7 +61,8 @@
 #container {
   display: flex;
   flex-direction: row;
-  justify-content: space-around;
+  justify-content: center;
+  align-items: stretch;
   direction: rtl;
   border-radius: 10px;
   background-color: white;

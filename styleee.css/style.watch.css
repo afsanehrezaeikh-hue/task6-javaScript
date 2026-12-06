@@ -54,9 +54,12 @@ main{
 }
 #main-watch {
   display: flex;
-  flex-direction: row-reverse;
-  width: 50%;
-  justify-content: flex-end;
+  flex-direction: row;
+  gap: 32px;
+  width: 100%;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin: 20px 20px;
 }
 #main-watch-titel {
   display: flex;
@@ -208,18 +211,12 @@ main{
 .high-sound-span {
   color: rgb(94, 2, 108);
 }
-#main-watch {
-  display: flex;
-  justify-content: center;
-  flex-direction: row;
-  gap: 5px;
-  margin: 20px 210px;
-}
-#main-shose-img {
+
+#main-watch-img {
   display: flex;
   flex-direction: column;
   direction: ltr;
-  width: 60%;
+  width: 50%;
   
 }
 #main-watch-img-nav nav {
