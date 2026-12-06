@@ -20,8 +20,8 @@ galleryButtons.forEach((button)=>{
     })
 })
 ///////////////////CLICK IN ZOOM IN /////////////////
-
 let isZoom= false;
+
 zoomButton.addEventListener("click",function(){
     
     if (isZoom===false) {

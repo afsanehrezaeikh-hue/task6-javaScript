@@ -1,12 +1,9 @@
- 
- let shopCart = JSON.parse(localStorage.getItem("shopCart")) || [];
+ import { loadCart ,updateCartStorage  } from "./cartStorage.js";
+
+ let shopCart = loadCart();
  const footer = document.getElementById("footer");
  const headerNumber = document.getElementById("header-left-number");
  const result = document.getElementById("result")
-/////////////////////////ADD LOCALSTORAGE///////////////////
-function updateCartStorage() {
-    localStorage.setItem("shopCart",JSON.stringify(shopCart));
-}
 
  /////////CREATE ELEMENT FOR RESULT SECTION //////
 let shoppingCart = document.createElement("div");
@@ -31,6 +28,7 @@ buttonMainShopping.classList.add("button-main-shop");
 shoppingText.classList.add("shopping-text");
 textMainShopping.classList.add("text-main-shopping");
 shoppingButton.classList.add("foot-main-shop");
+footMainShoping.classList.add("foot-main-shopping")
 textFootMain.classList.add("text-foot-shop");
 textFootMainPrice.classList.add("text-foot-price");
 
@@ -75,7 +73,7 @@ function updateCart() {
     cartContainer.append(buttonMainShopping, textMainShopping);
     buttonMainShopping.style.display = "";
     footer.classList.remove("hide");
-    result.classList.remove("resultheigt");
+    result.classList.remove("resultheight");
   } else {
     buttonMainShopping.style.display = "none";
     footer.classList.add("hide");
@@ -93,7 +91,7 @@ function updateCart() {
 
       title.textContent = product.description;
       price.textContent = ` $${product.price}`;
-      quantity.textContent = `Quantity:${product.quantity}`;
+      quantity.textContent = `Number:${product.quantity}`;
 
       minusBtn.textContent = " - ";
       plusBtn.textContent = " + ";
@@ -140,7 +138,7 @@ cartContainer.addEventListener("click", function (event) {
       shopCart = shopCart.filter((item) =>String(item.id )!== productId);
     }
   }
-  updateCartStorage();
+  updateCartStorage(shopCart);
   updateCart();
 });
 updateCart();
@@ -148,7 +146,7 @@ updateCart();
 ////////////////////// ACTIVE  THE "CLEAR  ALL" BUTTON //////////////
 //////////////////////////CLEAR ALL FUNCTION /////////////////////////
 function clearAll() {
-  shopCart = [];
+  shopCart = [ ];
   cartContainer.innerHTML = "";
 
   headerNumber.textContent = 0;
@@ -163,7 +161,7 @@ function clearAll() {
      <p class="text-main-shopping">!your cart is empty.Add something you love</p>
      `;
   result.classList.remove("resultheight");
-  updateCartStorage();
 
+  updateCartStorage(shopCart);
 }
 shoppingButton.addEventListener("click", clearAll);

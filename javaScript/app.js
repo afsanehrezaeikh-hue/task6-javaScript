@@ -1,13 +1,10 @@
 import { products } from "./products.js";
+import { loadCart , updateCartStorage } from "./cartStorage.js";
 
 
 ////////////CREATE SHOPPING CART/////////////////////////////////
-let shopCart = JSON.parse(localStorage.getItem("shopCart")) || [];
+let shopCart =loadCart();
 //////////SAVE SHOPPING CART TO LOCAL STORAGE//////////////
-function updateCartStorage() {
-  localStorage.setItem("shopCart", JSON.stringify(shopCart));
-}
-
 const footer = document.getElementById("footer");
 const container = document.getElementById("container");
 const headerNumber = document.getElementById("header-left-number");
@@ -103,7 +100,7 @@ function updateProductButtons() {
   const buttons = document.querySelectorAll(".text-card-price-button");
   buttons.forEach((button) => {
     const productId = button.dataset.id;
-    const existingProduct = shopCart.find((item) => item.id === productId);
+    const existingProduct = shopCart.find((item) =>String(item.id) === String(productId));
     if (existingProduct) {
       button.innerHTML = ` 
          <div class="btn-plus-subtract">
@@ -120,7 +117,6 @@ function updateProductButtons() {
 //////////////////////CREATE UPDATE NEW PRODUCT //////////////////////
 
 const cartContainer = document.querySelector(".main-shopping");
-console.log(cartContainer);
 
 const subTotalPrice = document.querySelector(".text-foot-price");
 function updateCart() {
@@ -192,7 +188,7 @@ cartContainer.addEventListener("click", function (event) {
       shopCart = shopCart.filter((item) => item.id !== productId);
     }
   }
-  updateCartStorage();
+  updateCartStorage(shopCart);
   updateCart();
 });
 
@@ -201,10 +197,9 @@ cartContainer.addEventListener("click", function (event) {
 const AddToCart = document.querySelectorAll(".text-card-price-button");
 AddToCart.forEach((btn, index) => {
   btn.addEventListener("click", function () {
-    shopCart=JSON.parse(localStorage.getItem("shopCart")) || [];
     const product = products[index];
 
-    const existingProduct = shopCart.find((item) => item.id === product.id);
+    const existingProduct = shopCart.find((item) => String(item.id )=== String(product.id));
 
     if (existingProduct) {
       existingProduct.quantity++;
@@ -213,7 +208,7 @@ AddToCart.forEach((btn, index) => {
       shopCart.push(product);
     }
   
-    updateCartStorage();
+    updateCartStorage(shopCart);
     
       window.location.href ="../html/shoppingCart.html"
   
@@ -236,9 +231,8 @@ container.addEventListener("click", function (event) {
     return;
   }
   const card = event.target.closest(".card");
-  if (!card) {
-    return;
-  }
+  if (!card)  return;
+  
   const productsId = card.dataset.id;
 
   const selectedProduct = products.find(
@@ -264,7 +258,7 @@ function navigateToHeadphone(selectedProduct) {
 function navigateToShoes(selectedProduct) {
   if (!selectedProduct) return;
   if (selectedProduct.category === "Every Sneakers") {
-    window.location.href = `../html/shose.html?=${selectedProduct.id}`;
+    window.location.href = `../html/shose.html?id=${selectedProduct.id}`;
   }
 
 }
@@ -272,7 +266,7 @@ function navigateToShoes(selectedProduct) {
 function navigateToWatch(selectedProduct) {
   if (!selectedProduct) return;
   if (selectedProduct.category === "Classic Wristwatch") {
-    window.location.href = `../html/watch.html?=${selectedProduct.id}`;
+    window.location.href = `../html/watch.html?id=${selectedProduct.id}`;
   }
 
 
@@ -281,7 +275,8 @@ function navigateToWatch(selectedProduct) {
 function navigateToBag(selectedProduct) {
   if (!selectedProduct) return;
   if (selectedProduct.category === "Urban Backpack") {
-    window.location.href = `../html/bag.html?=${selectedProduct.id}`;
+    window.location.href = `../html/bag.html?id=${selectedProduct.id}`;
   }
 
 }
+updateCart();
