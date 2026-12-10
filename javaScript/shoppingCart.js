@@ -1,11 +1,11 @@
- import { loadCart ,updateCartStorage  } from "./cartStorage.js";
+import { loadCart, updateCartStorage } from "./cartStorage.js";
 
- let shopCart = loadCart();
- const footer = document.getElementById("footer");
- const headerNumber = document.getElementById("header-left-number");
- const result = document.getElementById("result")
+let shopCart = loadCart();
+const footer = document.getElementById("footer");
+const headerNumber = document.getElementById("header-left-number");
+const result = document.getElementById("result");
 
- /////////CREATE ELEMENT FOR RESULT SECTION //////
+/////////CREATE ELEMENT FOR RESULT SECTION //////
 let shoppingCart = document.createElement("div");
 let shoppingButton = document.createElement("button");
 let shoppingText = document.createElement("div");
@@ -28,7 +28,7 @@ buttonMainShopping.classList.add("button-main-shop");
 shoppingText.classList.add("shopping-text");
 textMainShopping.classList.add("text-main-shopping");
 shoppingButton.classList.add("foot-main-shop");
-footMainShoping.classList.add("foot-main-shopping")
+footMainShoping.classList.add("foot-main-shopping");
 textFootMain.classList.add("text-foot-shop");
 textFootMainPrice.classList.add("text-foot-price");
 
@@ -53,8 +53,6 @@ mainShoppingCart.appendChild(textMainShopping);
 result.appendChild(footMainShoping);
 footMainShoping.appendChild(textFootMain);
 footMainShoping.appendChild(textFootMainPrice);
-
-
 
 //////////////////////CREATE UPDATE NEW PRODUCT //////////////////////
 
@@ -106,7 +104,7 @@ function updateCart() {
       cartContainer.append(div);
     });
   }
- 
+
   const total = calculateTotalPrice();
   subTotalPrice.textContent = `$${total}`;
 }
@@ -125,7 +123,9 @@ cartContainer.addEventListener("click", function (event) {
   if (!button) return;
   const cartitem = event.target.closest(".div-updateCart");
   const productId = cartitem.dataset.id;
-  const exisitingProduct = shopCart.find((item) => String(item.id) === productId);
+  const exisitingProduct = shopCart.find(
+    (item) => String(item.id) === productId,
+  );
   if (!exisitingProduct) return;
   if (button.classList.contains("button-plus")) {
     exisitingProduct.quantity++;
@@ -135,33 +135,20 @@ cartContainer.addEventListener("click", function (event) {
     exisitingProduct.quantity--;
 
     if (exisitingProduct.quantity === 0) {
-      shopCart = shopCart.filter((item) =>String(item.id )!== productId);
+      shopCart = shopCart.filter((item) => String(item.id) !== productId);
     }
   }
   updateCartStorage(shopCart);
   updateCart();
 });
 updateCart();
+////////////////////////// CLEAR ALL FUNCTION /////////////////////////
 
-////////////////////// ACTIVE  THE "CLEAR  ALL" BUTTON //////////////
-//////////////////////////CLEAR ALL FUNCTION /////////////////////////
 function clearAll() {
-  shopCart = [ ];
-  cartContainer.innerHTML = "";
-
-  headerNumber.textContent = 0;
-
-  pText.textContent = `shoppingCart (${0})`;
-
-  subTotalPrice.textContent = "$0";
-  footer.classList.remove("hide");
-
-  cartContainer.innerHTML = `
-     <button class ="button-main-shop">\u{1F6D2}</button>
-     <p class="text-main-shopping">!your cart is empty.Add something you love</p>
-     `;
-  result.classList.remove("resultheight");
-
+  shopCart = [];
   updateCartStorage(shopCart);
+
+  updateCart();
 }
+
 shoppingButton.addEventListener("click", clearAll);
