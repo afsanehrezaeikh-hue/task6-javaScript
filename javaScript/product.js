@@ -44,40 +44,95 @@ selectedProduct.reviews.forEach((review) => {
   p.textContent = review;
   reviewsTab.appendChild(p);
 });
-/////////HANDLE PRODUCT TABS////////////////////
+
+//////////////////// HANDLE PRODUCT TABS ////////////////////
+
 const tabsHeader = document.getElementById("btn-tabs");
+
 const allTabButtons = document.querySelectorAll(".btn-tab");
 const allTabContent = document.querySelectorAll(".content-main");
-////////CHECK URL TAB PARAMETER///////
-const activeTab = ["description", "specifications", "reviews"].includes(tabName)
-  ? tabName
-  : "description";
-allTabButtons.forEach((button) => {
-  button.classList.toggle("active", button.dataset.tab === activeTab);
-});
-allTabContent.forEach((content) => {
-  content.classList.toggle("display-none", content.id !== activeTab);
-});
-//////////////////////
-tabsHeader.addEventListener("click", function (event) {
-  const clickButton = event.target.closest(".btn-tab");
-  if (!clickButton) return;
-  const selectedTab = clickButton.dataset.tab;
-  const currentUrl = new URL(window.location.href);
-  currentUrl.searchParams.set("tab", selectedTab);
-  window.history.replaceState({}, "", currentUrl);
-  allTabButtons.forEach((button) => {
-    button.classList.remove("active");
-  });
-  //HIDE ALL TAB CONTENT
+
+
+// SHOW SELECTED TAB
+function showTab(tabName) {
+
+  // HIDE ALL CONTENTS
   allTabContent.forEach((content) => {
     content.classList.add("display-none");
   });
-  //ACTIVE SELECTED BUTTON
-  clickButton.classList.add("active");
-  document.getElementById(selectedTab).classList.remove("display-none");
+
+  // REMOVE ACTIVE CLASS FROM ALL BUTTONS
+  allTabButtons.forEach((button) => {
+    button.classList.remove("active");
+  });
+
+  // FIND SELECTED CONTENT
+  const activeContent = [...allTabContent].find((content) => {
+    return content.id === tabName;
+  });
+
+  // FIND SELECTED BUTTON
+  const activeButton = [...allTabButtons].find((button) => {
+    return button.dataset.tab === tabName;
+  });
+
+  // SHOW SELECTED CONTENT
+  if (activeContent) {
+    activeContent.classList.remove("display-none");
+  }
+
+  // ACTIVATE SELECTED BUTTON
+  if (activeButton) {
+    activeButton.classList.add("active");
+  }
+
+}
+
+
+// READ TAB FROM URL
+function getActiveTab() {
+
+  const params = new URLSearchParams(window.location.search);
+
+  const tabName = params.get("tab");
+
+  const validTabs = ["description", "specifications", "reviews"];
+
+  return validTabs.includes(tabName) ? tabName : "description";
+
+}
+
+
+// SHOW TAB WHEN PAGE LOADS
+showTab(getActiveTab());
+
+
+// HANDLE TAB CLICK
+tabsHeader.addEventListener("click", function(event) {
+
+  const clickedButton = event.target.closest(".btn-tab");
+
+  if (!clickedButton) return;
+
+  const clickedTab = clickedButton.dataset.tab;
+
+  const currentUrl = new URL(window.location.href);
+
+  currentUrl.searchParams.set("tab", clickedTab);
+
+  window.history.pushState({}, "", currentUrl);
+
+  showTab(clickedTab);
+
 });
 
+
+// HANDLE BACK AND FORWARD
+window.addEventListener("popstate", function() {
+
+  showTab(getActiveTab());
+
+});
 ////////////////////SHOW MAIN IMAGE//////////////
 mainImage.src = selectedProduct.image;
 mainImage.alt = selectedProduct.category;
