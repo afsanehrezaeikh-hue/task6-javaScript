@@ -3,14 +3,28 @@ import { loadCart, updateCartStorage } from "./cartStorage.js";
 
 ////////////CREATE SHOPPING CART/////////////////////////////////
 let shopCart = loadCart();
-console.log("Cart before adding:", shopCart);
+
 
 //////////SAVE SHOPPING CART TO LOCAL STORAGE//////////////
 const footer = document.getElementById("footer");
 const container = document.getElementById("container");
 const headerNumber = document.getElementById("header-left-number");
 
-products.forEach(function (product) {
+///////CALCULATE TOTAL QUANTITY///////
+window.addEventListener("pageshow",function(){
+  shopCart=loadCart()
+const totalQuantity = shopCart.reduce((total, product) => {
+  return total + product.quantity;
+}, 0);
+
+headerNumber.textContent = totalQuantity;
+})
+
+////////////create renderProducts//////
+function renderProducts(productsArray) {
+  container.innerText = "";
+  ///////////create product//////////////////
+  productsArray.forEach(function (product) {
   //////////CREATE ELEMENT///////////
   let card = document.createElement("div");
   let img = document.createElement("img");
@@ -48,36 +62,55 @@ products.forEach(function (product) {
   priceButton.appendChild(AddToCart);
   container.appendChild(card);
 });
+}
+renderProducts(products);
 
 //////////////////// CREATE CLICK FOR ADDTO CARDS///////////
+//////////////////// EVENT DELEGATION ////////////////////
 
-const AddToCart = document.querySelectorAll(".text-card-price-button");
-AddToCart.forEach((btn) => {
-  btn.addEventListener("click", function () {
+container.addEventListener("click", function (event) {
+  // CHECK ADD TO CART BUTTON
+  const addButton = event.target.closest(".text-card-price-button");
+
+  if (addButton) {
     shopCart = loadCart();
-    const productId = btn.dataset.id;
+
+    const productId = addButton.dataset.id;
+
     const product = products.find((item) => {
-      return String(item.id) === String(productId);
+      return item.id === productId;
     });
-    const existingProduct = shopCart.find(
-      (item) => String(item.id) === String(product.id),
-    );
+
+    const existingProduct = shopCart.find((item) => {
+      return item.id === productId;
+    });
 
     if (existingProduct) {
       existingProduct.quantity++;
     } else {
-      const cartProduct = {
+      shopCart.push({
         ...product,
         quantity: 1,
-      };
-      shopCart.push(cartProduct);
+      });
     }
 
     updateCartStorage(shopCart);
 
     window.location.href = "../html/shoppingCart.html";
-  });
+
+    return;
+  }
+
+  // OPEN PRODUCT DETAIL PAGE
+  const card = event.target.closest(".card");
+
+  if (!card) return;
+
+  const productsId = card.dataset.id;
+
+  window.location.href = `product.html?id=${productsId}`;
 });
+
 
 ////////////////////EVENT DELEGATION FOR PRODUCT CARDS/////////
 
@@ -98,3 +131,30 @@ const headerLeft = document.getElementById("header-left");
 headerLeft.addEventListener("click", function () {
   window.location.href = "../html/shoppingCart.html";
 });
+//////////SEARCH PRODUCTS///////////////////
+const inputSearchFilter = document.getElementById("input-search-filter");
+function searchProducts() {
+  const searchText = inputSearchFilter.value.trim().toLowerCase();
+  const filteredProducts = products.filter((product)=>{
+
+    return product.description.toLowerCase().includes(searchText) || product.category.toLowerCase().includes(searchText)
+    
+  })
+   renderProducts(filteredProducts);
+ 
+}
+///////LISTEN FOR CHANGES IN THE SEARCH INPUT////
+inputSearchFilter.addEventListener("input",function(){
+  searchProducts();
+})
+///////////SELECT ALL CATEGORY FILTER BUTTONS/////
+const filterButtons = document.querySelectorAll("[data-category]");
+filterButtons.forEach((button)=>{
+  button.addEventListener("click",function(){
+  const selectedCategory = button.dataset.category;
+  const filteredProducts = products.filter(function(product){
+    return selectedCategory ==="all" || product.description.trim().toUpperCase()===selectedCategory;
+  })
+  renderProducts(filteredProducts)
+  })
+})

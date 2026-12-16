@@ -64,7 +64,7 @@ function updateCart() {
   const totalQuantity = shopCart.reduce((total, product) => {
     return total + product.quantity;
   }, 0);
-  headerNumber.textContent = shopCart.length;
+  headerNumber.textContent = totalQuantity;
   cartContainer.innerHTML = "";
   pText.textContent = `shopping cart (${totalQuantity})`;
   if (shopCart.length === 0) {
@@ -81,6 +81,7 @@ function updateCart() {
       const quantity = document.createElement("span");
       const title = document.createElement("h3");
       const price = document.createElement("p");
+      const name = document.createElement("p");
       div.classList.add("div-updateCart");
       div.dataset.id = product.id;
       const buttonContainer = document.createElement("div");
@@ -90,17 +91,19 @@ function updateCart() {
       title.textContent = product.description;
       price.textContent = ` $${product.price}`;
       quantity.textContent = `Number:${product.quantity}`;
-
+      name.textContent = `${product.category}`
       minusBtn.textContent = " - ";
       plusBtn.textContent = " + ";
 
+
+      name.classList.add("product-name");
       minusBtn.classList.add("button-minus");
       plusBtn.classList.add("button-plus");
       buttonContainer.classList.add("btn-plus-subtract");
 
       buttonContainer.append(minusBtn, plusBtn);
 
-      div.append(title, price, quantity, buttonContainer);
+      div.append(title, price,name,quantity, buttonContainer);
       cartContainer.append(div);
     });
   }
@@ -109,6 +112,7 @@ function updateCart() {
   subTotalPrice.textContent = `$${total}`;
 }
 //////////////////// CALCULATETOTALPRICE/////////////////////////////
+
 
 function calculateTotalPrice() {
   const totalPrice = shopCart.reduce((total, product) => {

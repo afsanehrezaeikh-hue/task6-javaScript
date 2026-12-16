@@ -87,8 +87,6 @@ function showTab(tabName) {
   }
 
 }
-
-
 // READ TAB FROM URL
 function getActiveTab() {
 
@@ -187,24 +185,37 @@ addToCartButton.addEventListener("click", function () {
   }
   ///////SAVE CART
   updateCartStorage(shopCart);
+    ///////GO TO SHOPPING CART PAGE
+  window.location.href = "./shoppingCart.html";
+});
+
+function updateHeaderCartQuantity() {
+  const headerNumber = document.getElementById("header-left-number");
+
+  const shopCart = loadCart();
+
   const totalQuantity = shopCart.reduce((total, product) => {
     return total + product.quantity;
   }, 0);
+
   headerNumber.textContent = totalQuantity;
-  ///////GO TO SHOPPING CART PAGE
-  window.location.href = "./shoppingCart.html";
+}
+updateHeaderCartQuantity();
+///////////////ADD PAGE SHOW //////////////
+window.addEventListener("pageshow",function(){
+  updateHeaderCartQuantity();
 });
+
 ///////////////////PRODUCT QUANTITY/////////////////////////////
 let selectedQuantity = 1;
 const quantityValue = document.getElementById("quantity-value");
 const quantityPlus = document.getElementById("quantity-plus");
 const quantityMinus = document.getElementById("quantity-minus");
-headerNumber.textContent = selectedQuantity;
 ///////////////INCREASE QUANTITY //////////////////
 quantityPlus.addEventListener("click", function () {
   selectedQuantity++;
   quantityValue.textContent = selectedQuantity;
-  headerNumber.textContent = selectedQuantity;
+ 
 });
 ///////////////////DECREASE QUANTITY//////////////
 quantityMinus.addEventListener("click", function () {
